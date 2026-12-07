@@ -38,3 +38,6 @@ __pycache__/
 /.tools/
 .DS_Store
 dataset/yolo/**/*.cache
+
+docs/refactoring_audit/*
+docs/clustering_method_and_critical_discussion.md

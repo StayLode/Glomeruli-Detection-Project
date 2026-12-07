@@ -1,1 +1,0 @@
-annotation_id,slide_id,split,patch_id,completeness,window_coverage,component_area_px,component_label,bbox_patch,bbox_l0,center_x_l0,center_y_l0,center_distance,border_distance_px,overlap_fraction,annotation_component_fraction,x0_l0,y0_l0,size_l0,patch_size,mask_path,image_path,tissue_ratio

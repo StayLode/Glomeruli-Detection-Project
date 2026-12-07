@@ -1,3 +1,0 @@
-model,split,n_samples,counts,silhouette,distance_median,criteria_passed,ari_subsampling,jaccard_min
-clustering_k6,train,411,"{'C': 121, 'B': 71, 'A': 69, 'D': 17, 'E': 117, 'F': 16}",0.1351427007706387,1.274108733741836,2/5,0.6859166431543338,0.0
-clustering_k6,val,57,"{'C': 31, 'B': 11, 'A': 0, 'D': 0, 'E': 15, 'F': 0}",0.11626403473874433,1.2924324552765354,,,

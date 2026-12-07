@@ -322,14 +322,3 @@ class GlomeruliFeatureExtractor:
                 feat = feat / np.maximum(norms, 1e-12)
             embeddings.append(feat)
         return np.vstack(embeddings)
-
-    def extract_hybrid(
-        self,
-        crops_rgb: List[np.ndarray],
-        masks_binary: List[np.ndarray],
-        morph_units: str = "native",
-        pixel_sizes_um: Optional[List[float]] = None,
-    ) -> Tuple[np.ndarray, np.ndarray, List[str]]:
-        deep = self.extract_deep_embeddings(crops_rgb)
-        morph, morph_names = extract_morphological_dataset(crops_rgb, masks_binary, morph_units, pixel_sizes_um)
-        return deep, morph, morph_names

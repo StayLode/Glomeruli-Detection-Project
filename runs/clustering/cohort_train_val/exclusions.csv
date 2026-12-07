@@ -1,8 +1,0 @@
-record_type,annotation_id,slide_id,patch_id,component_label,reason,completeness,window_coverage,overlap_fraction,area,detail
-,,RECHERCHE-003,RECHERCHE-003_x118272_y006144,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-003.xml
-,,RECHERCHE-004,RECHERCHE-004_x150528_y010752,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-004.xml
-,,RECHERCHE-005,RECHERCHE-005_x023040_y013824,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-005.xml
-,,RECHERCHE-009,RECHERCHE-009_x026112_y003072,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-009.xml
-,,RECHERCHE-010,RECHERCHE-010_x118272_y004608,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-010.xml
-,,RECHERCHE-011,RECHERCHE-011_x029184_y003072,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-011.xml
-,,RECHERCHE-016,RECHERCHE-016_x132096_y001536,,missing_xml,,,,,/Users/alessioperrotti/Dev/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-016.xml

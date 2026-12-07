@@ -11,74 +11,8 @@ import pandas as pd
 
 from src.clustering.cohort import COHORT_SCHEMA_VERSION
 from src.clustering.crops import square_padded_crop
-from src.models.mask_to_bbox import extract_bboxes_from_mask
 from src.models.unet_dataset import extract_glomerulus_crop
 from src.utils.evaluation import file_identity
-
-
-def load_and_extract_glomeruli_crops(
-    manifest_path: str,
-    splits: List[str],
-    crop_size: int = 512,
-    margin_ratio: float = 0.25,
-    min_glom_area: int = 400,
-    max_samples: Optional[int] = None,
-    exclusions: Optional[List[Dict[str, Any]]] = None,
-) -> Tuple[List[np.ndarray], List[np.ndarray], List[Dict[str, Any]]]:
-    """Compatibility loader for legacy, patch-level (non-deduplicated) runs."""
-    manifest_p = Path(manifest_path)
-    df = pd.read_csv(manifest_p)
-    df_filtered = df[(df["split"].isin(splits)) & (df["is_positive"] == True)]
-    crops_rgb: List[np.ndarray] = []
-    masks_binary: List[np.ndarray] = []
-    metadata_list: List[Dict[str, Any]] = []
-    for _, row in df_filtered.iterrows():
-        img_path, mask_path = manifest_p.parent / row["image_path"], manifest_p.parent / row["mask_path"]
-        img_bgr = cv2.imread(str(img_path))
-        mask_gray = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
-        if img_bgr is None or mask_gray is None:
-            logging.warning("Excluding legacy sample with missing image or mask: %s / %s", img_path, mask_path)
-            if exclusions is not None:
-                exclusions.append({
-                    "patch_id": row["patch_id"], "slide_id": row["slide_id"],
-                    "reason": "missing_file", "detail": f"{img_path if img_bgr is None else mask_path}",
-                })
-            continue
-        img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
-        mask_bin = (mask_gray > 127).astype(np.uint8) * 255
-        _, _, component_stats, _ = cv2.connectedComponentsWithStats(
-            (mask_bin > 0).astype(np.uint8), connectivity=8
-        )
-        if exclusions is not None:
-            for component_label, stats in enumerate(component_stats[1:], start=1):
-                if int(stats[cv2.CC_STAT_AREA]) < min_glom_area:
-                    exclusions.append({
-                        "patch_id": row["patch_id"], "slide_id": row["slide_id"],
-                        "component_label": component_label, "reason": "area_minima",
-                        "area": int(stats[cv2.CC_STAT_AREA]),
-                    })
-        detections = extract_bboxes_from_mask(mask_bin, mask_bin.astype(float) / 255.0, min_area=min_glom_area)
-        for det in detections:
-            crop_img, crop_coords = extract_glomerulus_crop(
-                img_rgb, det["bbox"], margin_ratio=margin_ratio, target_size=crop_size
-            )
-            x1, y1, x2, y2 = crop_coords
-            crop_mask = mask_bin[y1:y2, x1:x2]
-            crop_mask = (
-                cv2.resize(crop_mask, (crop_size, crop_size), interpolation=cv2.INTER_NEAREST)
-                if crop_mask.size else np.zeros((crop_size, crop_size), dtype=np.uint8)
-            )
-            crops_rgb.append(crop_img)
-            masks_binary.append(crop_mask)
-            metadata_list.append({
-                "annotation_id": f"{row['patch_id']}#legacy-{len(metadata_list)}",
-                "patch_id": row["patch_id"], "slide_id": row["slide_id"], "split": row["split"],
-                "bbox_patch": json.dumps(det["bbox"]), "glom_area_native": det["area"],
-                "mask_path": str(row["mask_path"]), "image_path": str(row["image_path"]),
-            })
-            if max_samples is not None and len(crops_rgb) >= max_samples:
-                return crops_rgb, masks_binary, metadata_list
-    return crops_rgb, masks_binary, metadata_list
 
 
 def load_cohort_samples(

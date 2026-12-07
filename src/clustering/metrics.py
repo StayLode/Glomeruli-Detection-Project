@@ -131,17 +131,3 @@ def _profile_table(
             }
         result[f"C{int(cluster)}"] = cluster_profile
     return result
-
-def _distance_profiles(frame: pd.DataFrame, n_clusters: int) -> Dict[str, Any]:
-    profiles: Dict[str, Any] = {}
-    for cluster in range(n_clusters):
-        values = frame.loc[frame["cluster"] == cluster, "distance_to_center"].to_numpy(float)
-        profiles[f"C{cluster}"] = {
-            "n": int(len(values)),
-            "mean": float(values.mean()) if len(values) else None,
-            "median": float(np.median(values)) if len(values) else None,
-            "q95": float(np.quantile(values, 0.95)) if len(values) else None,
-            "max": float(values.max()) if len(values) else None,
-            "unit": "euclidean distance in the model’s standardized space; it is not probability",
-        }
-    return profiles

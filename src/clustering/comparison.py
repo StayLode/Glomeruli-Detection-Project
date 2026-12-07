@@ -80,17 +80,6 @@ def _value(document: Dict[str, Any], dotted_path: str) -> Optional[float]:
     return float(node) if isinstance(node, (int, float)) and np.isfinite(node) else None
 
 
-def _array(document: Dict[str, Any], dotted_path: Optional[str]) -> np.ndarray:
-    if dotted_path is None:
-        return np.asarray([], dtype=float)
-    node: Any = document
-    for key in dotted_path.split("."):
-        if not isinstance(node, dict) or key not in node:
-            return np.asarray([], dtype=float)
-        node = node[key]
-    return np.asarray(node, dtype=float)
-
-
 def _load_eval(
     path: Path, allow_obsolete: bool = False
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:

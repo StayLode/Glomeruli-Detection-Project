@@ -1,6 +1,7 @@
 import json
 from contextlib import ExitStack
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -362,6 +363,20 @@ class SolutionTests(unittest.TestCase):
                 run_training(str(config))
                 self.assertEqual(encoder.call_count, 0)
                 self.assertEqual(file_identity(output / "clustering_k2/complete.json")["sha256"], before)
+
+                published = output / "clustering_k2"
+                for item in list(published.iterdir()):
+                    if item.name not in {"pipeline.joblib", "run.json", "complete.json"}:
+                        shutil.rmtree(item) if item.is_dir() else item.unlink()
+                self.assertEqual(set(load_models(output, [2])[0]), {2})
+                with self.assertRaisesRegex(ValueError, "Inference-only runs.*--overwrite --k-values 2"):
+                    run_training(str(config), k_values=[2])
+                tampered = root / "tampered"
+                shutil.copytree(published, tampered / "clustering_k2")
+                with (tampered / "clustering_k2/pipeline.joblib").open("ab") as stream:
+                    stream.write(b"\0")
+                with self.assertRaisesRegex(ValueError, "Changed model"):
+                    load_models(tampered, [2])
             predictions = root / "predictions.json"
             slide = root / "RECHERCHE-015.svs"
             slide.write_bytes(b"slide")

@@ -3,7 +3,6 @@
 # ==============================================================================
 
 # Data
-data_dir: "dataset/segmentation"
 manifest_csv: "dataset/manifest.csv"
 
 # Model Architecture
@@ -41,9 +40,7 @@ tversky_beta: 0.7
 tversky_gamma: 1.33
 
 # Data Augmentation (Histology-Specific)
-horizontal_flip_prob: 0.5
-vertical_flip_prob: 0.5
-rotate90_prob: 0.5
+# Flips and 90-degree rotations are always applied in UNetDataset._apply_augmentations.
 color_jitter:
   brightness: 0.15
   contrast: 0.15
@@ -55,4 +52,3 @@ threshold: 0.5                   # Sigmoid probability threshold
 min_blob_area: 400               # Minimum contour area in pixels (~100 um^2 at 20x)
 project: "runs/unet"
 name: "unet_20x_resnet34"
-seed: 42

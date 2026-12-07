@@ -132,6 +132,29 @@ def workflow_signature(config):
     return hashlib.sha256(json.dumps(document, sort_keys=True).encode()).hexdigest()
 
 
+def reject_inference_only_runs(targets):
+    """Report published runs that keep the model and provenance but not the result files."""
+    stale = {}
+    for k, path in targets.items():
+        marker = path / "complete.json"
+        if not marker.is_file():
+            continue
+        meta = json.loads(marker.read_text())
+        if meta.get("training_protocol") != TRAINING_PROTOCOL:
+            continue
+        missing = [name for name in meta.get("outputs", {}) if not (path / name).is_file()]
+        if missing:
+            stale[k] = (path, len(missing))
+    if stale:
+        runs = ", ".join(f"{path} ({count} outputs missing)" for path, count in stale.values())
+        raise ValueError(
+            f"Inference-only runs: {runs}. The outputs listed in complete.json are not distributed; "
+            "predict_clustering.py can still load their models. To regenerate the full runs, use "
+            f"--overwrite --k-values {' '.join(map(str, stale))}: the old runs are archived in "
+            "to_cleanup/replaced, and training needs the prepared dataset and the XML annotations in data.xml_dir"
+        )
+
+
 def run_training(
     config_path="configs/clustering_config.yaml",
     device="cpu",
@@ -168,12 +191,15 @@ def run_training(
     if rebuild_cohort and not overwrite:
         raise ValueError("--rebuild-cohort requires --overwrite")
 
+    root = Path(config["output"]["run_root"])
+    targets = {k: root / f"clustering_k{k}" for k in k_values}
+    if not overwrite:
+        reject_inference_only_runs(targets)
+
     cohort, cohort_metadata = ensure_cohort(config, rebuild_cohort)
     validate_splits(cohort, load_split_config(config["data"]["dataset_config"]))
-    root = Path(config["output"]["run_root"])
     root.mkdir(parents=True, exist_ok=True)
     signature = workflow_signature(config)
-    targets = {k: root / f"clustering_k{k}" for k in k_values}
     completed = {}
 
     for k, path in targets.items():
@@ -428,7 +454,7 @@ def run_training(
                 run.fail(error)
                 raise
 
-        all_records = [r for k in k_values for r in completed[k]]
+    all_records = [r for k in k_values for r in completed[k]]
     title = (
         "Stain-Invariant Morphological Clustering: K=2/4/6 comparison"
         if feature_type == "stain_invariant_morph"

@@ -48,14 +48,6 @@ def write_json(path: Any, value: Any) -> None:
         stream.write("\n")
 
 
-def load_protocol(path: Any = "docs/RESULTS_PROTOCOL_REPORT.md") -> str:
-    """Load the project protocol document; fail explicitly if it is unavailable."""
-    target = Path(path)
-    if not target.is_file():
-        raise FileNotFoundError(f"Protocol document not found: {target}")
-    return target.read_text(encoding="utf-8")
-
-
 class EvaluationRun:
     """Create a non-overwriting run directory and persist its lifecycle metadata."""
 

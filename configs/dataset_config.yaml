@@ -8,7 +8,6 @@ output_dir: "dataset"
 
 # Resolution & Extraction Parameters
 target_mag: 20                     # 20x magnification (optimal balance of context and cellular detail)
-target_mpp: 0.5038                 # Microns per pixel at 20x (Level 0 is 0.2519 um/px)
 patch_size: 1024                   # Patch dimensions (1024x1024 px at 20x = ~516x516 um)
 stride: 768                        # Stride at 20x (25% overlap between adjacent patches)
 
