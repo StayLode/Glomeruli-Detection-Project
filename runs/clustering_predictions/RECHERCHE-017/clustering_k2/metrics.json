@@ -1,0 +1,27 @@
+{
+  "class_label_mapping": {
+    "0": "A",
+    "1": "B"
+  },
+  "clinical_accuracy": null,
+  "clinical_accuracy_reason": "No clinical class labels exist in the position/contour XML",
+  "counts": {
+    "A": 46,
+    "B": 11
+  },
+  "distance_median": 2.3235955130552304,
+  "distance_q95": 8.776183165487552,
+  "internal_common": {
+    "calinski_harabasz": 22.918207144966193,
+    "davies_bouldin": 1.275698786616057,
+    "reason": null,
+    "silhouette": 0.5175783195900329,
+    "status": "evaluated"
+  },
+  "label_limitation": "Experimental ordering only: A has the highest train-cluster median peripheral clear fraction and the final letter has the lowest. The letters are shown as a low-to-high necrosis-compatibility proxy for visualization; this is not a measurement of Bowman's space or a validated clinical grade.",
+  "n_assigned": 57,
+  "n_detected": 68,
+  "n_excluded": 11,
+  "slide_id": "RECHERCHE-017",
+  "split": "test"
+}

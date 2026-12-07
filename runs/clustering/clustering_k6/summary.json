@@ -1,0 +1,38 @@
+[
+  {
+    "ari_subsampling": 0.6859166431543338,
+    "counts": {
+      "A": 69,
+      "B": 71,
+      "C": 121,
+      "D": 17,
+      "E": 117,
+      "F": 16
+    },
+    "criteria_passed": "2/5",
+    "distance_median": 1.274108733741836,
+    "jaccard_min": 0.0,
+    "model": "clustering_k6",
+    "n_samples": 411,
+    "silhouette": 0.1351427007706387,
+    "split": "train"
+  },
+  {
+    "ari_subsampling": null,
+    "counts": {
+      "A": 0,
+      "B": 11,
+      "C": 31,
+      "D": 0,
+      "E": 15,
+      "F": 0
+    },
+    "criteria_passed": null,
+    "distance_median": 1.2924324552765354,
+    "jaccard_min": null,
+    "model": "clustering_k6",
+    "n_samples": 57,
+    "silhouette": 0.11626403473874432,
+    "split": "val"
+  }
+]

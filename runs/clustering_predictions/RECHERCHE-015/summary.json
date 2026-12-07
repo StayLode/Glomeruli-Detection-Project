@@ -1,0 +1,41 @@
+[
+  {
+    "counts": {
+      "A": 25,
+      "B": 11
+    },
+    "distance_median": 2.084688920454094,
+    "model": "clustering_k2",
+    "n_samples": 36,
+    "silhouette": 0.44224260782031394,
+    "split": "RECHERCHE-015"
+  },
+  {
+    "counts": {
+      "A": 3,
+      "B": 8,
+      "C": 15,
+      "D": 10
+    },
+    "distance_median": 1.6341512048115776,
+    "model": "clustering_k4",
+    "n_samples": 36,
+    "silhouette": 0.022432328899289207,
+    "split": "RECHERCHE-015"
+  },
+  {
+    "counts": {
+      "A": 0,
+      "B": 5,
+      "C": 9,
+      "D": 8,
+      "E": 12,
+      "F": 2
+    },
+    "distance_median": 1.5193514780784432,
+    "model": "clustering_k6",
+    "n_samples": 36,
+    "silhouette": 0.04212150646646217,
+    "split": "RECHERCHE-015"
+  }
+]

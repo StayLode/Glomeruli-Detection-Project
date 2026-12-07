@@ -1,0 +1,4 @@
+model,split,n_samples,counts,silhouette,distance_median
+clustering_k2,RECHERCHE-015,36,"{'A': 25, 'B': 11}",0.44224260782031394,2.084688920454094
+clustering_k4,RECHERCHE-015,36,"{'A': 3, 'B': 8, 'C': 15, 'D': 10}",0.022432328899289207,1.6341512048115776
+clustering_k6,RECHERCHE-015,36,"{'A': 0, 'B': 5, 'C': 9, 'D': 8, 'E': 12, 'F': 2}",0.04212150646646217,1.5193514780784432

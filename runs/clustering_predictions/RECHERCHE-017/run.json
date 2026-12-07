@@ -1,0 +1,220 @@
+{
+  "detection_segmentation_metrics": {
+    "count_error": 22,
+    "f1": 0.6667,
+    "fn": 8,
+    "fp": 30,
+    "gt_count": 46,
+    "matched_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        34
+      ],
+      [
+        4,
+        19
+      ],
+      [
+        5,
+        35
+      ],
+      [
+        6,
+        26
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        8,
+        42
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        10,
+        32
+      ],
+      [
+        11,
+        33
+      ],
+      [
+        12,
+        36
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        31
+      ],
+      [
+        19,
+        21
+      ],
+      [
+        20,
+        43
+      ],
+      [
+        22,
+        18
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        27,
+        23
+      ],
+      [
+        28,
+        41
+      ],
+      [
+        29,
+        44
+      ],
+      [
+        30,
+        37
+      ],
+      [
+        31,
+        8
+      ],
+      [
+        32,
+        25
+      ],
+      [
+        33,
+        12
+      ],
+      [
+        34,
+        40
+      ],
+      [
+        35,
+        27
+      ],
+      [
+        36,
+        39
+      ],
+      [
+        40,
+        10
+      ],
+      [
+        43,
+        28
+      ],
+      [
+        46,
+        22
+      ],
+      [
+        53,
+        9
+      ],
+      [
+        55,
+        30
+      ]
+    ],
+    "mean_dice": 0.8416,
+    "mean_iou": 0.7476,
+    "precision": 0.5588,
+    "pred_count": 68,
+    "recall": 0.8261,
+    "tp": 38
+  },
+  "fit_on_predictions": false,
+  "legacy_provenance": null,
+  "models": {
+    "clustering_k2": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k2/pipeline.joblib",
+      "sha256": "9f13ab2570042d452ab3af017332da9f0019ea2ae061c841eaa2465ba8edc7cc",
+      "size_bytes": 5495
+    },
+    "clustering_k4": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k4/pipeline.joblib",
+      "sha256": "5f8ebf4e2eff65851de59708922e1ab4814b25043b93366afde7c2fe59daf1ea",
+      "size_bytes": 5655
+    },
+    "clustering_k6": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/pipeline.joblib",
+      "sha256": "727e04d02e06e9b57153606018725dcae9ecb8e9a89daa635e3f0f0ab9e6767d",
+      "size_bytes": 5799
+    }
+  },
+  "outputs": {
+    "clustering_k2/assignments.csv": "6d511d735ba29e5d5693fb721e22d0599a152c1b92bfd1c2f6731e39b21ee5f0",
+    "clustering_k2/clusters.xml": "d7cf8c594c4705e2dc68e0c78fe660814a366612d99574293935b57ff1bf72e5",
+    "clustering_k2/gallery.png": "cde61c7b97fc2d740e7262bd3b6d1c2ad90bbc60040b552b34f859841f1dfa66",
+    "clustering_k2/metrics.json": "3974e9eea7c15f0c00f8501414af9f01f6717841a15200dc484d7af500fbdfb3",
+    "clustering_k4/assignments.csv": "874e0a4c480d9042b536c53a1f808bccd625cd5620f13d86040e0aa2cda8570e",
+    "clustering_k4/clusters.xml": "ac05b48a7109252ae38f9b7108a03ea0ad7a934c10faebc29126dc64df648756",
+    "clustering_k4/gallery.png": "731375cadbe36807e940765b446dc19650db575f67e4e6cc12e4c215ca60b9ee",
+    "clustering_k4/metrics.json": "5601d441b287893a075394e46c05f94a586881130ccd5127f168f1266ac23841",
+    "clustering_k6/assignments.csv": "22462100b1eb2b5c17bc3567403e25a378ec2d05c310c1d2d6600fd6d080b03f",
+    "clustering_k6/clusters.xml": "875bce544e6de56ec9b46f2410adbdeaf9b8f94d7a434b58248979c47aa7ae27",
+    "clustering_k6/gallery.png": "5b0219ce280f052272cba7bf774d610698e879fc01c5cd61d9ffdb55d53abbee",
+    "clustering_k6/metrics.json": "a42551ec8c69931bab7865990de7c367151750465efaa4e46830fa0dd5e5d60f",
+    "excluded_predictions.csv": "1a59084dde5ac6c7d6f7d29f9b326c4a32c270169d9f47567952fdf388d2a52c",
+    "report.md": "c26c9341bdecfc3405e9ff31e2535c0ed85e3e3fc2ba2d449a403ec76ceb5d01",
+    "summary.csv": "a7514d5c1b5b26cbc2a114f30f16e90cef1f0b741ee44867ec287b5998a64e4b",
+    "summary.json": "6baa12bd5864d2d55f264ac5909b97d05c56ef66fbdc364e763f17ab81cf9ebd"
+  },
+  "slide_id": "RECHERCHE-017",
+  "source_predictions": {
+    "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/wsi_inference/RECHERCHE-017_predictions.json",
+    "sha256": "f3f7bd417aa48a53fd8a4adc56bb14bd965f00d202d4f40555d80732e90d0263",
+    "size_bytes": 126559
+  },
+  "source_slide": {
+    "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-017.svs",
+    "sha256": "42a51f7c004c65dc59052a5db8fa7ed5baf806adcb3b69dc14e85eeb9df05eb9",
+    "size_bytes": 814496711
+  },
+  "split": "test",
+  "stage": "clustering_prediction",
+  "status": "completed"
+}

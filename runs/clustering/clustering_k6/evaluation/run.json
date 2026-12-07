@@ -1,0 +1,258 @@
+{
+  "code_provenance_hash": "80baca958331eb1f28f4819cac8d665b5c70e0efce009f23b17bd94e146923e3",
+  "cohort_hash": "84e5d77a3d351857042200c1e08bed06c5528a5733ca965a7c34ae105a69007e",
+  "common_evaluation_space_hash": "071c657b95bf95a3228ece53e7f8b1b823f9a49502a6725d509aab74aba8f13f",
+  "completed_at": "2026-12-07T19:43:23.179171+00:00",
+  "config": {
+    "clustering": {
+      "algorithm": "kmeans",
+      "assign_splits": [
+        "val"
+      ],
+      "fit_splits": [
+        "train"
+      ],
+      "input_scaling": "standard",
+      "k_values": [
+        2,
+        4,
+        6
+      ],
+      "n_clusters": 6,
+      "seed": 42
+    },
+    "data": {
+      "cohort_path": "runs/clustering/cohort_train_val/cohort.csv",
+      "crop_mode": "square_padded",
+      "crop_size": 512,
+      "dataset_config": "configs/dataset_config.yaml",
+      "manifest_csv": "runs/clustering/train_val_manifest.csv",
+      "margin_ratio": 0.25,
+      "mask_mode": "single_component",
+      "min_completeness": 0.95,
+      "min_component_area": 400,
+      "overlap_threshold": 0.5,
+      "padding_mode": "reflect",
+      "source_manifest_csv": "/Users/alberto/Desktop/Glomeruli-Detection-Project/dataset/manifest.csv",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "xml_dir": "glomeruli_grading"
+    },
+    "features": {
+      "block_weighting": "none",
+      "common_space_cache": "runs/clustering/cache/train_val/common_spaces",
+      "feature_type": "stain_invariant_morph",
+      "morph_units": "native",
+      "selected_features": [
+        "glom_area_um2",
+        "glom_perimeter_um",
+        "circularity",
+        "solidity",
+        "extent",
+        "aspect_ratio",
+        "stain_heterogeneity"
+      ]
+    },
+    "labels": {
+      "max_saturation": 0.2,
+      "meaning": "experimental_morphology_not_clinical_necrosis",
+      "method": "train_median_peripheral_clear_fraction_descending",
+      "min_value": 0.8,
+      "relative_band_width": 0.15
+    },
+    "manifold": {
+      "method": "none",
+      "pca_variance": null
+    },
+    "output": {
+      "evaluation_name": "evaluation",
+      "evaluation_root": "runs/clustering/clustering_k6",
+      "resampling": "runs/clustering/resampling_train_val.json",
+      "run_root": "runs/clustering",
+      "save_gallery": true
+    }
+  },
+  "created_at": "20261207T194323.080796Z",
+  "evaluation_schema_version": 3,
+  "git_commit": "aeebf8a12ac7fd14cdf297d24178ffd6e3389349",
+  "git_relevant_diff_sha256": "dc65390a331f81b5549988ae3a29755b8de2c3dc322f96d1cdce03e1bf086747",
+  "git_worktree_status": "D  tests/test_solution.py\n",
+  "hardware": {
+    "cpu_count": 8,
+    "cuda_available": false,
+    "gpu": null,
+    "processor": "arm"
+  },
+  "inputs": {
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6": {
+      "files": 7,
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6",
+      "sha256": "ab88ba85c6d3ea795ac4ebce4f5f01afab52c152b1dd03b6eeafda27c4f204be"
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/resampling_train_val.json": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/resampling_train_val.json",
+      "sha256": "1e26e027a5dda46ac99422610b1221cc8967f187213f49650a61fa93a1e90782",
+      "size_bytes": 266400
+    }
+  },
+  "outputs": {
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/evaluation/metrics.json": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/evaluation/metrics.json",
+      "sha256": "303e6c543c649a58a5c13313779a615296616ad2ba6867470631a1657291a542",
+      "size_bytes": 131142
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/evaluation/resampling.json": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/evaluation/resampling.json",
+      "sha256": "1e26e027a5dda46ac99422610b1221cc8967f187213f49650a61fa93a1e90782",
+      "size_bytes": 266400
+    }
+  },
+  "packages": {
+    "joblib": "1.5.3",
+    "matplotlib": "3.9.4",
+    "numpy": "2.4.6",
+    "opencv-python": "5.1.0.95",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1",
+    "shapely": "2.0.7",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "umap-learn": null
+  },
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.11.9",
+  "resampling_hash": "1e26e027a5dda46ac99422610b1221cc8967f187213f49650a61fa93a1e90782",
+  "source_files": {
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/configs/clustering_config.yaml": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/configs/clustering_config.yaml",
+      "sha256": "45126013513a21117e19c1428cc8485b538a5afaf912e10bfc4e399113e96a20",
+      "size_bytes": 1307
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/scripts/predict_clustering.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/scripts/predict_clustering.py",
+      "sha256": "0326173ee6c0f0492bf4cbba455230ea086e69515db002bc14ef8915d174a295",
+      "size_bytes": 1726
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/scripts/train_clustering.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/scripts/train_clustering.py",
+      "sha256": "ebf1446c343da2cb50905cc32b9b4111cfedc6aa4743ab22947d8887c1b88f87",
+      "size_bytes": 972
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/__init__.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/__init__.py",
+      "sha256": "09610df6de419eb016c48e0efc84a5c4f4c6ab3b537ad55d6abfc302a06c0fad",
+      "size_bytes": 285
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/cohort.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/cohort.py",
+      "sha256": "d354d0e705556d525cf3218b5c4af91acf3972e86b5caff37ae95ef9da245b08",
+      "size_bytes": 23216
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/common_space.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/common_space.py",
+      "sha256": "90db7151ce5666e38289d0dc58985f0db20ee057ffe07af5df3060432aeb2123",
+      "size_bytes": 5137
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/comparison.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/comparison.py",
+      "sha256": "00bbc506b52a12dcceb462ecae4271db39ee3fcad7780d9125ce2c40922d9cca",
+      "size_bytes": 10961
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/crops.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/crops.py",
+      "sha256": "1124249686aa66cfbd8906d4cf408250fff8325131e166ec33d907cbf8e5b962",
+      "size_bytes": 2116
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/data.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/data.py",
+      "sha256": "0fdb08bdb70a58e0f8142bc1a264db6f05f1c42db773f3d29609f18dd1d80da7",
+      "size_bytes": 8934
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/embedding_cache.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/embedding_cache.py",
+      "sha256": "f468de03806386c7b762d891b78f5156082be6724d5cc1143e2ea793cf70bac6",
+      "size_bytes": 3552
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/evaluation.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/evaluation.py",
+      "sha256": "c5c21db5bf089c247f6d59755d89e8419ed08b3b68486f0ec547116c61842a26",
+      "size_bytes": 26184
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/feature_extractor.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/feature_extractor.py",
+      "sha256": "ecea8740ed75ab72ef6c11685c526c882f9eff89915a2783279246950d4dbdc0",
+      "size_bytes": 13954
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/labels.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/labels.py",
+      "sha256": "3a3d85d963b01c9da41e96dd1f5cafe384fabf7e870783af345687876afa728d",
+      "size_bytes": 2547
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/manifold_clustering.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/manifold_clustering.py",
+      "sha256": "47078577b486b9d5a96de4c4100eb93bf5726ee59c535cd7f1517c47203d80ba",
+      "size_bytes": 5000
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/metrics.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/metrics.py",
+      "sha256": "7df6043f55ad75564b14231971a45b295a9c06d80980a862bbc67277a1c2e2e3",
+      "size_bytes": 5483
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/modeling.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/modeling.py",
+      "sha256": "2eab53b89c70947e30817d85ff63b6a2b8be2f1e49f65fec2f92db2f7ade490f",
+      "size_bytes": 2850
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/pipeline.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/pipeline.py",
+      "sha256": "9b42f2f0a5ba58578052357f9e13f3f85497825c983f69957b9d3a3e6b625e24",
+      "size_bytes": 2003
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/prediction.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/prediction.py",
+      "sha256": "b29b34f48db11ab5de952311a5dfd46c3510b146aa783e80612d934876f0b759",
+      "size_bytes": 15398
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/random_baseline.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/random_baseline.py",
+      "sha256": "94b0cced92d9b870b618a939d3c7cfd124be533e44bfe587336f5c15e61eb835",
+      "size_bytes": 7685
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/reporting.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/reporting.py",
+      "sha256": "51c8d07cd6bd9ed54f8d802bf58f1c6a8f3a1a5db9a5ae7d4463cc1449b00d71",
+      "size_bytes": 9554
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/resampling.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/resampling.py",
+      "sha256": "ba5cf1005e62e95d814286c287ce03482979727696a7cd216d85ba804cc57514",
+      "size_bytes": 2929
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/splits.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/splits.py",
+      "sha256": "89264295f2e5dd88b062a006dfa1850cdbc7fdaca58af8db6e6cf7163d78c1d0",
+      "size_bytes": 1621
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/training.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/clustering/training.py",
+      "sha256": "0def8f2f97b6f0f7678fb53cc59fd131ad747ecc7a75e0200f968d2ca3114832",
+      "size_bytes": 23849
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/utils/evaluation.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/src/utils/evaluation.py",
+      "sha256": "2ee43cdf2b89a68ab2bf051a922097f81d63a0a08f88e7100da20ef89489c22f",
+      "size_bytes": 8100
+    },
+    "/Users/alberto/Desktop/Glomeruli-Detection-Project/tests/test_solution.py": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/tests/test_solution.py",
+      "sha256": "58f2bf680c817faea8115fc58bd4a5041c470cb446dab047bd10ce06d4a33baf",
+      "size_bytes": 19866
+    }
+  },
+  "split": "train_val",
+  "stage": "clustering_eval",
+  "status": "completed"
+}

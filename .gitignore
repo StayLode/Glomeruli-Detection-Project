@@ -7,24 +7,8 @@
 *.pt
 *.pth
 *.h5
-# Prepared images/masks remain local; publish their reproducibility manifest.
-/dataset/*
-!/dataset/manifest.csv
-!/dataset/dataset_summary.json
-!/dataset/yolo/
-/dataset/yolo/*
-!/dataset/yolo/data.yaml
 # Keep all final clustering models and results, including binary artifacts via LFS.
-/runs/*
-!/runs/clustering/
-!/runs/clustering/**
-!/runs/clustering_predictions/
-!/runs/clustering_predictions/**
-!/runs/wsi_inference/
-!/runs/wsi_inference/**
-/runs/clustering/cache/
-/runs/clustering/logs/
-# User-requested recoverable archive; never publish.
+# User-requested archive; never publish.
 /to_cleanup/
 # Interpreter, editor and local agent state
 __pycache__/
@@ -37,7 +21,16 @@ __pycache__/
 /.aws/
 /.tools/
 .DS_Store
-dataset/yolo/**/*.cache
 
+docs/refactoring_audit
 docs/refactoring_audit/*
-docs/clustering_method_and_critical_discussion.md
+docs/clustering_method_and_critical_discussion.md 
+
+
+glomeruliprojectvenv/
+glomeruliprojectvenv/*
+
+tests/
+tests/*
+
+

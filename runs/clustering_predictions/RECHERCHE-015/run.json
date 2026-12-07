@@ -1,0 +1,176 @@
+{
+  "detection_segmentation_metrics": {
+    "count_error": 14,
+    "f1": 0.7941,
+    "fn": 0,
+    "fp": 14,
+    "gt_count": 27,
+    "matched_pairs": [
+      [
+        0,
+        18
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        14,
+        26
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        16,
+        22
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        18,
+        17
+      ],
+      [
+        19,
+        25
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        21,
+        24
+      ],
+      [
+        22,
+        16
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        25,
+        21
+      ],
+      [
+        27,
+        7
+      ]
+    ],
+    "mean_dice": 0.8639,
+    "mean_iou": 0.7775,
+    "precision": 0.6585,
+    "pred_count": 41,
+    "recall": 1.0,
+    "tp": 27
+  },
+  "fit_on_predictions": false,
+  "legacy_provenance": null,
+  "models": {
+    "clustering_k2": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k2/pipeline.joblib",
+      "sha256": "9f13ab2570042d452ab3af017332da9f0019ea2ae061c841eaa2465ba8edc7cc",
+      "size_bytes": 5495
+    },
+    "clustering_k4": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k4/pipeline.joblib",
+      "sha256": "5f8ebf4e2eff65851de59708922e1ab4814b25043b93366afde7c2fe59daf1ea",
+      "size_bytes": 5655
+    },
+    "clustering_k6": {
+      "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/clustering/clustering_k6/pipeline.joblib",
+      "sha256": "727e04d02e06e9b57153606018725dcae9ecb8e9a89daa635e3f0f0ab9e6767d",
+      "size_bytes": 5799
+    }
+  },
+  "outputs": {
+    "clustering_k2/assignments.csv": "16f6d6e2bac7efa319a2c400f70c5d0f69903d7547a2f40e1354bc692fa032da",
+    "clustering_k2/clusters.xml": "5fd69921f35f60c86dbee4cb23747de04a420e71f0c6d496a79859ab90e30e82",
+    "clustering_k2/gallery.png": "8d0dbc22e27ddd896feec2242f335d7ca098df44a0a6d88b4b2cda62e5210ccb",
+    "clustering_k2/metrics.json": "12d0049f88c03d917e0bb15a54ba374fcbe7f0f360bfa80a4a1ecd9eadb2399b",
+    "clustering_k4/assignments.csv": "5038c0b25172e38d12a1a009afd84ad3afc0ea1b55301e1fb7bcc9e91b05a654",
+    "clustering_k4/clusters.xml": "ff5a95a6e2c18e876d0a656a5378da511e791aa9e5009a87e7303ce04290c0aa",
+    "clustering_k4/gallery.png": "10adf5d806c2ebf4d792984eace44db9f418f17acd622d669091e36d9c9e521e",
+    "clustering_k4/metrics.json": "230b2291b1144a2cca70b5122ee89aaaa7fc10543cf0cddb42102feaf61fc2c4",
+    "clustering_k6/assignments.csv": "505172f848a27a80cebe65e6da76eb288e6fe050c34edaf86573576e416ea38d",
+    "clustering_k6/clusters.xml": "4113875fcc6c28a2ade7f70b55b31edad301003c7abfc4ba27a17483b87381e3",
+    "clustering_k6/gallery.png": "a43ecd49d7ca2984054f298fbbe15e66c16a7571949b8d9c0ab99458b6708ff5",
+    "clustering_k6/metrics.json": "ee5a8c5781259e2bbc74b24378dc72e99d1f83c2086ad70093e7482f2d3d9057",
+    "excluded_predictions.csv": "abff07ada3ed3ec6817edccd71a9df4bcfacf9a78c78bbc4b89a5121763015c2",
+    "report.md": "1316bae7e3e36f1bae586e44592d007f5bbdbee59cb3778a2c677fd0e98230c9",
+    "summary.csv": "932adb1e985f07c92f475f8fddc25b4c68c799dc40adc4226807aa937b17be58",
+    "summary.json": "9ae0d088416c62628bbb288cbe6ea9046d54f5e26ece2e6d61af49480ec17902"
+  },
+  "slide_id": "RECHERCHE-015",
+  "source_predictions": {
+    "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/runs/wsi_inference/RECHERCHE-015_predictions.json",
+    "sha256": "ce8ce0b8ba805c5fa3f54068c9cdff1a9ab01df215d3420e215de10fdd073e10",
+    "size_bytes": 85918
+  },
+  "source_slide": {
+    "path": "/Users/alberto/Desktop/Glomeruli-Detection-Project/glomeruli_grading/RECHERCHE-015.svs",
+    "sha256": "2dfff61bdf73b4d4019b1370464769d0f73372743bce3091074d52d59dd6d8f6",
+    "size_bytes": 465916841
+  },
+  "split": "test",
+  "stage": "clustering_prediction",
+  "status": "completed"
+}

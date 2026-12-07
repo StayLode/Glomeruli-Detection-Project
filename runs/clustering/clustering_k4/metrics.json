@@ -1,0 +1,59 @@
+{
+  "feature_type": "stain_invariant_morph",
+  "label_mapping": {
+    "0": "A",
+    "1": "B",
+    "2": "D",
+    "3": "C"
+  },
+  "label_ordering": {
+    "limitation": "Experimental ordering only: A has the highest train-cluster median peripheral clear fraction and the final letter has the lowest. The letters are shown as a low-to-high necrosis-compatibility proxy for visualization; this is not a measurement of Bowman's space or a validated clinical grade.",
+    "method": "train_median_peripheral_clear_fraction_descending",
+    "parameters": {
+      "max_saturation": 0.2,
+      "min_value": 0.8,
+      "relative_band_width": 0.15
+    },
+    "train_cluster_medians": {
+      "0": 0.5786913899232464,
+      "1": 0.5374349197037471,
+      "2": 0.5263714474553867,
+      "3": 0.5295732655127293
+    }
+  },
+  "model_diagnostics": {
+    "algorithm": "kmeans",
+    "counts": [
+      97,
+      101,
+      33,
+      180
+    ],
+    "input_scaling": "standard",
+    "manifold_method": "none",
+    "n_iter": 22,
+    "occupied_clusters": 4,
+    "requested_clusters": 4,
+    "valid": true
+  },
+  "n_assigned_samples": 57,
+  "n_clusters": 4,
+  "n_fit_samples": 411,
+  "n_samples": 468,
+  "pca_components": null,
+  "pca_explained_variance_ratio_sum": null,
+  "selected_features": [
+    "glom_area_um2",
+    "glom_perimeter_um",
+    "circularity",
+    "solidity",
+    "extent",
+    "aspect_ratio",
+    "stain_heterogeneity"
+  ],
+  "train_metrics": {
+    "calinski_harabasz_score": 189.82746578073383,
+    "davies_bouldin_score": 1.2081442610760718,
+    "silhouette_score": 0.2471124547453581
+  }
+}
