@@ -12,13 +12,15 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = ["pipeline_overview.py", "wsi_overview.py", "cluster_profiles.py", "rim_proxy.py", "cluster_examples.py"]
+SCRIPTS = ["pipeline_overview.py", "wsi_overview.py", "cluster_profiles.py", "rim_proxy.py", "cluster_examples.py",
+           "cascade_matched_examples.py"]
 REPORT_FIGURES = [
     "pipeline_overview.png",
     "wsi_test_overview.png",
     "cluster_k6_profiles.png",
     "rim_proxy.png",
     "cluster_k6_examples.png",
+    "cascade_matched_example.png",
 ]
 
 
